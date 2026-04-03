@@ -1,0 +1,21 @@
+# for installing the openenv 
+uv pip install "openenv-core[cli]"
+
+
+# for adding the codex skill 
+openenv skills add --codex
+
+
+# for making the server 
+opennenv init kernel_env  #any name at kernel_env
+
+
+# for running the server 
+opennenv run kernel_env
+
+
+# for stopping the server 
+opennenv stop kernel_env
+
+
+codex --yolo
