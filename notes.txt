@@ -19,3 +19,7 @@ opennenv stop kernel_env
 
 
 codex --yolo
+
+
+# for running the inference script 
+uv run inference.py
