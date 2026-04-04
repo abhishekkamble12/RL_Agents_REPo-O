@@ -36,18 +36,19 @@ except Exception as e:  # pragma: no cover
     ) from e
 
 try:
-    from ..models import KernelAction, KernelObservation
-    from .kernel_env_environment import KernelEnvironment
+    from ..models import AgentAction, AgentObservation
+    from .kernel_env_environment import AgentEnvironment
 except ModuleNotFoundError:
-    from models import KernelAction, KernelObservation
-    from server.kernel_env_environment import KernelEnvironment
+    from models import AgentAction, AgentObservation
+    from server.kernel_env_environment import AgentEnvironment
 
 
 # Create the app with web interface and README integration
+# OpenEnv creates the FastAPI routes behind the scenes using this function
 app = create_app(
-    KernelEnvironment,
-    KernelAction,
-    KernelObservation,
+    AgentEnvironment,  # The environment class
+    AgentAction,       # The action model schema
+    AgentObservation,  # The observation model schema
     env_name="kernel_env",
     max_concurrent_envs=1,  # increase this number to allow more concurrent WebSocket sessions
 )

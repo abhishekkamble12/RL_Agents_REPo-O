@@ -23,3 +23,9 @@ codex --yolo
 
 # for running the inference script 
 uv run inference.py
+
+for playinh 
+openenv init play
+
+#push to hub
+openenv push --repo-id =<repo-name>
